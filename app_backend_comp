@@ -1,0 +1,27 @@
+#Creazione della base python 3.14 su Alpine dell'immagine
+FROM python:3.14-alpine
+
+#Definizione della cartella di lavoro
+WORKDIR /app
+
+#Installazione di Git nella cartella dell'app (istruzione scritta con IA)
+RUN apk add --no-cache git 
+
+#Clonazione della cartella con i file relativi all'applicazione dalla repository su Github alla cartella dell'app nel container
+RUN git clone https://github.com/mmenapace/SomeBankingApp /app
+
+#Reimpostazione della cartella di lavoro
+WORKDIR /app/backend
+
+#Aggiunta della stringa per indicare le dipendenze relativa a FastAPI da installare successivamente insieme agli altri requisiti
+#(istruzione scritta con IA)
+RUN printf "fastapi[standard]==0.162.6\n" > requirements.txt
+
+#fatto con IA
+RUN sed -i 's|allow_origins=\["http://localhost:4200"\]|allow_origins=["*"]g' main.py 
+
+#Installazione dei requisiti di backend durante la fase di build
+RUN pip install -r requirements.txt
+
+#Parametri di default forniti al container all'avvio
+ENTRYPOINT ["python", "-m", "uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
