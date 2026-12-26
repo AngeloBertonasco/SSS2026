@@ -1,0 +1,18 @@
+services:
+  reverseproxy:
+    build: reverse_proxy
+    image: appReverseProxy
+    ports:
+      -"4200:80"
+    depends_on:
+      - backend
+      - frontend
+  frontend:
+    build: app_frontend_comp
+    image: appFrontend
+    expose: 80
+  backend:
+    build: app_backend_comp
+    image: appBackend
+    ports:
+      - “8000:8000"
