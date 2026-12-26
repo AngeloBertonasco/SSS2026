@@ -9,7 +9,7 @@ services:
       #Nome del Dockerfile da eseguire
       dockerfile: reverse_proxy
   #Definizione del nome dell'immagine
-    image: appReverseProxy
+    image: appreverseproxy
   #Definizione dei collegamenti tra le porte
     ports:
       - "4200:80"
@@ -24,7 +24,7 @@ services:
       context: .
       dockerfile: app_frontend_comp
     #Nome dell'immagine
-    image: appFrontend
+    image: appfrontend
     #Esposizione della porta su cui ascolta il frontend
     expose: 
       - "80"
@@ -35,7 +35,7 @@ services:
       context: .
       dockerfile: app_backend_comp
     #Nome dell'immagine
-    image: appBackend
+    image: appbackend
     #Definizione dei collegamenti tra le porte
     ports:
       - "8000:8000"
