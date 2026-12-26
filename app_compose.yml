@@ -1,18 +1,33 @@
+#File Compose per la gestione dei microservizi dell'applicazione
 services:
+  #Gestione del reverse proxy
   reverseproxy:
+  #Build del container
     build: reverse_proxy
+  #Definizione del nome dell'immagine
     image: appReverseProxy
+  #Definizione dei collegamenti tra le porte
     ports:
       -"4200:80"
+  #Definizione dei servizi da attendere prima di avviare il reverse proxy
     depends_on:
       - backend
       - frontend
+  #Gestione del frontend
   frontend:
+    #Build del container
     build: app_frontend_comp
+    #Nome dell'immagine
     image: appFrontend
-    expose: 80
+    #Esposizione della porta su cui ascolta il frontend
+    expose: 
+      - "80"
+  #Gestione del backend
   backend:
+    #Build del container
     build: app_backend_comp
+    #Nome dell'immagine
     image: appBackend
+    #Definizione dei collegamenti tra le porte
     ports:
       - “8000:8000"
