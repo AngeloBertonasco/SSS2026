@@ -2,8 +2,12 @@
 services:
   #Gestione del reverse proxy
   reverseproxy:
-  #Build del container
-    build: reverse_proxy
+  #Definizione della build del container
+    build:
+    #Definizione del contesto di build, cioè la repository in cui si trova il Dockerfile da eseguire
+      context: .
+      #Nome del Dockerfile da eseguire
+      dockerfile: reverse_proxy
   #Definizione del nome dell'immagine
     image: appReverseProxy
   #Definizione dei collegamenti tra le porte
@@ -16,7 +20,9 @@ services:
   #Gestione del frontend
   frontend:
     #Build del container
-    build: app_frontend_comp
+    build:
+      context: .
+      dockerfile: app_frontend_comp
     #Nome dell'immagine
     image: appFrontend
     #Esposizione della porta su cui ascolta il frontend
@@ -25,9 +31,11 @@ services:
   #Gestione del backend
   backend:
     #Build del container
-    build: app_backend_comp
+    build:
+      context: .
+      dockerfile: app_backend_comp
     #Nome dell'immagine
     image: appBackend
     #Definizione dei collegamenti tra le porte
     ports:
-      - “8000:8000"
+      - "8000:8000"
