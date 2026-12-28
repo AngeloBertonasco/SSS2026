@@ -7,7 +7,7 @@ services:
     #Definizione del contesto di build, cioè la repository in cui si trova il Dockerfile da eseguire
       context: .
       #Nome del Dockerfile da eseguire
-      dockerfile: reverse_proxy
+      dockerfile: reverse_proxy.dockerfile
   #Definizione del nome dell'immagine
     image: appreverseproxy
   #Definizione dei collegamenti tra le porte
@@ -22,7 +22,7 @@ services:
     #Build del container
     build:
       context: .
-      dockerfile: app_frontend_comp
+      dockerfile: app_frontend_comp.dockerfile
     #Nome dell'immagine
     image: appfrontend
     #Esposizione della porta su cui ascolta il frontend
@@ -33,7 +33,7 @@ services:
     #Build del container
     build:
       context: .
-      dockerfile: app_backend_comp
+      dockerfile: app_backend_comp.dockerfile
     #Nome dell'immagine
     image: appbackend
     #Definizione dei collegamenti tra le porte
