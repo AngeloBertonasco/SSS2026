@@ -1,4 +1,4 @@
-#File Compose per la gestione dei microservizi dell'applicazione
+#File Docker Compose per la gestione dei microservizi dell'applicazione
 services:
   #Gestione del reverse proxy
   reverseproxy:
