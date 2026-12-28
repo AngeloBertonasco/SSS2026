@@ -13,11 +13,8 @@ RUN git clone https://github.com/mmenapace/SomeBankingApp /app
 #Reimpostazione della cartella di lavoro
 WORKDIR /app/backend
 
-#Aggiunta della stringa per indicare le dipendenze relativa a FastAPI da installare successivamente insieme agli altri requisiti
-RUN printf "fastapi[standard]==0.162.6\n" > requirements.txt
-
 #Configurazione delle porte dalle quali eventuali richieste possono ricevere risposta dal backend, modificando il file main.py ottenuto dalla repository clonata
-RUN sed -i 's#http://localhost:4200"#*#g' main.py 
+RUN sed -i 's#"http://localhost:4200"#"*"#g' main.py 
 
 #Installazione dei requisiti di backend durante la fase di build
 RUN pip install -r requirements.txt
