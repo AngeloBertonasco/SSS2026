@@ -1,8 +1,5 @@
-#COstruzione della base dell'immagine in nginx su Alpine
+#Costruzione della base dell'immagine in nginx su Alpine
 FROM nginx:alpine
 
-#Rimozione della configurazione di default di nginx per evitare conflitti
-RUN rm /etc/nginx/conf.d/default.conf
-
-#Copia della configurazione personalizzata di nginx per il reverse proxy
+#Copia della configurazione personalizzata di nginx all'interno della cartella delle configurazioni con sovrascrizione della configurazione "default.conf"
 COPY ./nginx.conf /etc/nginx/conf.d/default.conf
