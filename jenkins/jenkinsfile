@@ -27,7 +27,7 @@ pipeline{
         stage('Build Frontend'){
             steps{
                 //Build dell'immagine denominata "app-frontend" attraverso il Dockerfile
-                sh 'docker build -t app-backend -f app_backend_comp.dockerfile .'
+                sh 'docker build -t app-frontend -f app_frontend_comp.dockerfile .'
             }
         }
     }
