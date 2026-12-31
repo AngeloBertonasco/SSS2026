@@ -7,12 +7,11 @@ pipeline{
             //Definizione dell'immagine: si sceglie il client Docker per poter eseguire comandi di build mantenendo un'elevata leggerezza
             //(per l'effettiva esecuzione delle istruzioni da Docker CLI si sfrutta il Docker daemon della macchina host).
             image 'docker:cli'
-            //Impostazione dell'utente utilizzato dall'agente come "root" per disporre dei permessi necessari per accedere alle API di docker e usare i comandi
-            //di docker:cli
-            user 'root'
             //Montaggio del socket del Docker daemon dell'host nel container dell'agente Jenkins, facendo sì che le istruzioni nella pipeline vengano eseguite
-            //dal Docker daemon dell'host.  
-            args '-v /var/run/docker.sock:/var/run/docker.sock'
+            //dal Docker daemon dell'host.
+            //Nota: per disporre dei permessi necessari per accedere alle API di docker e usare i comandi di docker:cli, l'utente usat dall'agente deve essere
+            //"root" o "0:0" e l'informazione va passata attraverso il parametro "args".
+            args '-v /var/run/docker.sock:/var/run/docker.sock -u 0:0'
         }
     }
     //Definizione degli stage della pipeline
