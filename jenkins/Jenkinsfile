@@ -9,7 +9,10 @@ pipeline{
             image 'docker:cli'
             //Montaggio del socket del Docker daemon dell'host nel container dell'agente Jenkins, facendo sì che le istruzioni nella pipeline vengano eseguite
             //dal Docker daemon dell'host.
-            args '-v /var/run/docker.sock:/var/run/docker.sock'
+            //Nota: affinché l'agente possa utilizzare "docker:cli" è necessario che abbia modo di accedere alla cartella "/.docker". Operando con l'utente di default,
+            //l'agente non hai i permessi necessari ("root") per accedere alla cartella, quindi si crea la cartella "/.docker" in una cartella "/tmp" scrivibile
+            //dall'utente di default.  
+            args '-v /var/run/docker.sock:/var/run/docker.sock -e HOME=/tmp'
         }
     }
     //Definizione degli stage della pipeline
