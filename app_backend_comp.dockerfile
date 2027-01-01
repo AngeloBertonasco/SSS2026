@@ -7,13 +7,13 @@ WORKDIR /app
 #Installazione di Git nella cartella dell'app
 RUN apk add --no-cache git 
 
-#Clonazione della cartella con i file relativi all'applicazione dalla repository su Github alla cartella dell'app nel container
+#Clonazione della cartella con i file relativi all'applicazione dal repository su Github alla cartella dell'app nel container
 RUN git clone https://github.com/mmenapace/SomeBankingApp /app
 
 #Reimpostazione della cartella di lavoro
 WORKDIR /app/backend
 
-#Configurazione delle porte dalle quali eventuali richieste possono ricevere risposta dal backend, modificando il file main.py ottenuto dalla repository clonata
+#Configurazione delle porte dalle quali eventuali richieste possono ricevere risposta dal backend, modificando il file main.py ottenuto dal repository clonato
 RUN sed -i 's#"http://localhost:4200"#"*"#g' main.py 
 
 #Installazione dei requisiti di backend durante la fase di build
