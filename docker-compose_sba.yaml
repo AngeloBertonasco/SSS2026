@@ -1,0 +1,56 @@
+#File Docker Compose definitivo per la gestione dei microservizi dell'applicazione SomeBankingApp
+services:
+  #Gestione del reverse proxy
+  reverseproxy:
+  #Definizione della build del container
+    build:
+    #Definizione del contesto di build, cioè la repository in cui si trova il Dockerfile da eseguire
+      context: .
+      #Nome del Dockerfile da eseguire
+      dockerfile: sba_reverse_proxy.dockerfile
+  #Definizione del nome dell'immagine
+    image: sba-reverseproxy
+  #Definizione dei collegamenti tra le porte
+    ports:
+      - "4200:80"
+  #Definizione dei servizi da attendere prima di avviare il reverse proxy
+    depends_on:
+      - backend
+      - frontend
+  #Gestione del frontend
+  frontend:
+    #Build del container
+    build:
+      context: .
+      dockerfile: sba_frontend.dockerfile
+    #Nome dell'immagine
+    image: sba-frontend
+    #Esposizione della porta su cui ascolta il frontend
+    expose: 
+      - "80"
+  #Gestione del backend
+  backend:
+    #Build del container
+    build:
+      context: .
+      dockerfile: sba_backend.dockerfile
+    #Nome dell'immagine
+    image: sba-backend
+    #Definizione dei collegamenti tra le porte
+    ports:
+      - "8000:8000"
+  #Gestione di Keycloak
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.3.5
+    command: ["start-dev", "--import-realm"]
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: ${KEYCLOAK_ADMIN_USER:?Set KEYCLOAK_ADMIN_USER}
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD:?Set KEYCLOAK_ADMIN_PASSWORD}
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - ./keycloak/banking-realm.json:/opt/keycloak/data/import/banking-realm.json:ro
+      - keycloak-data:/opt/keycloak/data
+
+volumes:
+  keycloak-data:
